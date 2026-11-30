@@ -2,7 +2,7 @@ SUMMARY = "Custom arm-only GStreamer plugins for TI devices"
 DESCRIPTION = "TI GST arm-only plugins which internally uses Arm NEON optimized kernels on TI Sitara devices"
 HOMEPAGE = "https://github.com/TexasInstruments/edgeai-gst-plugins"
 
-LICENSE = "TI-TFL"
+LICENSE = "LicenseRef-TI-TFL"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1f7721ee7d288457c5a70d0c8ff44b87"
 
 PV = "1.0.0"
@@ -29,11 +29,18 @@ EXTRA_OEMESON = "--prefix=/usr -Dpkg_config_path=${S}/pkgconfig -Ddl-plugins=dis
 
 inherit meson pkgconfig
 
+do_configure:prepend() {
+    # Fix pkg-config files for cross-compilation
+    sed -i "s|^prefix=/usr|prefix=${STAGING_DIR_TARGET}/usr|g" ${S}/pkgconfig/*.pc
+}
+
 do_install:append() {
     CP_ARGS="-Prf --preserve=mode,timestamps --no-preserve=ownership"
 
     mkdir -p ${D}/opt/edgeai-gst-plugins
     cp ${CP_ARGS} ${S}/* ${D}/opt/edgeai-gst-plugins
+
+    sed -i "s|${STAGING_DIR_TARGET}/usr|/usr|g" ${D}/opt/edgeai-gst-plugins/pkgconfig/*.pc
 }
 
 INSANE_SKIP:${PN}-source += "dev-deps"

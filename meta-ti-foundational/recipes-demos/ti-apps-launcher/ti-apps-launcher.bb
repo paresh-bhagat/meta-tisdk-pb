@@ -7,7 +7,7 @@ COMPATIBLE_MACHINE = "am62xx|am62pxx|j721s2|j784s4|j722s"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-LICENSE = "TI-TFL"
+LICENSE = "LicenseRef-TI-TFL"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=5c3a7f5f6886ba6f33ec3d214dc7ab4c"
 
 DEPENDS = "\
@@ -35,6 +35,7 @@ RDEPENDS:${PN} = "\
     bash \
     seva-launcher \
     pulseaudio-service \
+    qmltermwidget \
     qtdeclarative-qmlplugins \
     qtwayland-qmlplugins \
     qtdeclarative-tools \
@@ -43,6 +44,11 @@ RDEPENDS:${PN} = "\
     qt5compat \
     qtquick3d \
     qtwayland \
+    tensorflow-lite \
+    onnx \
+    onnxruntime \
+    nnstreamer \
+    analytics-demo-data \
 "
 
 RDEPENDS:${PN}:remove:j721s2 = "tensorflow-lite onnx onnxruntime nnstreamer analytics-demo-data"
@@ -53,7 +59,7 @@ RDEPENDS:${PN}:append:am62xx = " powervr-graphics"
 RDEPENDS:${PN}:append:am62pxx = " powervr-graphics"
 
 BRANCH = "master"
-SRCREV = "955bc28d39a5718949f4eb9146ef40d7b06a022f"
+SRCREV = "04f94f535c42bb1f89aca4835fec089404ee2577"
 
 SRC_URI = " \
     git://github.com/TexasInstruments/ti-apps-launcher.git;protocol=https;branch=${BRANCH} \

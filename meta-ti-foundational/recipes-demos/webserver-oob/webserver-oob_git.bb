@@ -1,5 +1,5 @@
 SUMMARY = "Webserver Demo"
-LICENSE = "BSD-3-Clause & MIT & ISC"
+LICENSE = "BSD-3-Clause AND ISC AND MIT"
 
 COMPATIBLE_MACHINE = "am335x-evm"
 
@@ -24,7 +24,7 @@ PV = "1.0.0"
 
 NPM_SHRINKWRAP := "${THISDIR}/${BPN}/npm-shrinkwrap.json"
 
-# RDEPENDS:${PN} = "tensorflow-lite nnstreamer analytics-demo-data"
+RDEPENDS:${PN} = "tensorflow-lite nnstreamer analytics-demo-data"
 
 inherit npm systemd
 
